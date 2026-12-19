@@ -123,7 +123,7 @@ export const projects: PortfolioProject[] = [
 		thumbnail: 'mlops',
 		technologies: ['LightGBM', 'MLflow', 'DVC', 'FastAPI', 'Docker'],
 		links: [
-			{ label: 'Live demo', url: 'https://huggingface.co/spaces/Nazishatta/accident-severity-mlops' },
+			{ label: 'Deployment architecture', url: 'https://github.com/nazishatta/Accident-Severity-MLOps#deployment-architecture' },
 			{ label: 'Repository', url: 'https://github.com/nazishatta/Accident-Severity-MLOps' },
 		],
 	},
@@ -135,7 +135,7 @@ export const projects: PortfolioProject[] = [
 		thumbnail: 'policy',
 		technologies: ['RAG', 'GraphRAG', 'ChromaDB', 'NetworkX', 'Llama 3.1'],
 		links: [
-			{ label: 'Live demo', url: 'https://nazishatta-policymind-ai.hf.space/' },
+			{ label: 'Screenshots', url: 'https://github.com/nazishatta/PolicyMind-AI-RAG-Powered-Document-Intelligence-Platform#screenshots' },
 			{ label: 'Repository', url: 'https://github.com/nazishatta/PolicyMind-AI-RAG-Powered-Document-Intelligence-Platform' },
 		],
 	},
@@ -194,5 +194,5 @@ export const expertiseGroups = [
 ];
 
 export const profileFacts = {
-	contactEmail: 'nazishatta@gwu.edu',
+	contactEmail: 'nazish.atta@gwmail.gwu.edu',
 };
