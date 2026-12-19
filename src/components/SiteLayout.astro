@@ -1,4 +1,5 @@
 ---
+import { profileLinks } from '../data/portfolio';
 import '../styles/portfolio.css';
 import 'katex/dist/katex.min.css';
 
@@ -11,7 +12,38 @@ const {
 	title = 'Nazish Atta | Data Scientist & AI/ML Researcher',
 	description = 'Data Scientist and AI/ML Researcher exploring trustworthy AI, healthcare AI, reliable machine learning, and data engineering.',
 } = Astro.props;
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://nazishatta.github.io').href;
+if (!Astro.site) throw new Error('Set site in astro.config.mjs to generate production URLs.');
+const home = Astro.site.href;
+const canonicalUrl = new URL(Astro.url.pathname, home).href;
+const isArticle = Astro.url.pathname.split('/').filter(Boolean).length === 2;
+const preview = new URL('/social-preview.png', home).href;
+const previewAlt = 'Nazish Atta, Data Scientist and AI/ML Researcher';
+const person = {
+	'@type': 'Person',
+	'@id': home + '#person',
+	name: 'Nazish Atta',
+	url: home,
+	sameAs: profileLinks.filter(link => link.label !== 'Zenodo').map(link => link.url),
+};
+const website = {
+	'@type': 'WebSite',
+	'@id': home + '#website',
+	name: 'Nazish Atta',
+	url: home,
+	author: { '@id': person['@id'] },
+};
+const page = {
+	'@type': isArticle ? 'Article' : canonicalUrl === home ? 'ProfilePage' : 'CollectionPage',
+	url: canonicalUrl,
+	name: title,
+	description,
+	image: preview,
+	isPartOf: { '@id': website['@id'] },
+	author: { '@id': person['@id'] },
+	...(canonicalUrl === home && { mainEntity: { '@id': person['@id'] } }),
+	...(isArticle && { headline: title.split(' | ')[0] }),
+};
+const schema = { '@context': 'https://schema.org', '@graph': [person, website, page] };
 ---
 
 <!doctype html>
@@ -26,10 +58,21 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://nazishat
 		<link rel="canonical" href={canonicalUrl} />
 		<link rel="icon" type="image/svg+xml" href="/nazish-mark.svg" />
 		<link rel="alternate" type="application/rss+xml" title="Nazish Atta: Research Insights & Tutorials" href="/rss.xml" />
-		<meta property="og:type" content={Astro.url.pathname.split('/').filter(Boolean).length === 2 ? 'article' : 'website'} />
+		<meta property="og:type" content={isArticle ? 'article' : 'website'} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:site_name" content="Nazish Atta" />
+		<meta property="og:image" content={preview} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={previewAlt} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={preview} />
+		<meta name="twitter:image:alt" content={previewAlt} />
+		<script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
 		<title>{title}</title>
 	</head>
 	<body>

@@ -7,7 +7,7 @@ import remarkMath from 'remark-math';
 
 export default defineConfig({
 	base: '/',
-	site: 'https://nazishatta.github.io',
+	site: 'https://nazishatta.com',
 	integrations: [mdx()],
 	markdown: {
 		processor: unified({
