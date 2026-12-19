@@ -1,4 +1,6 @@
 ---
+import { labPublished, labUrl, showLab } from '../data/visualLab';
+const isLab = Astro.url.pathname === labUrl;
 import { profileLinks } from '../data/portfolio';
 import '../styles/portfolio.css';
 import 'katex/dist/katex.min.css';
@@ -19,8 +21,8 @@ if (!Astro.site) throw new Error('Set site in astro.config.mjs to generate produ
 const home = Astro.site.href;
 const canonicalUrl = new URL(Astro.url.pathname, home).href;
 const isArticle = Astro.url.pathname.split('/').filter(Boolean).length === 2;
-const preview = new URL(atlas ? '/research-media/social.png' : '/social-preview.png', home).href;
-const previewAlt = atlas ? 'Beyond Accuracy — a handwritten nine classified as four' : 'Nazish Atta, Data Scientist and AI/ML Researcher';
+const preview = new URL(isLab ? '/research-media/poster.png' : atlas ? '/research-media/social.png' : '/social-preview.png', home).href;
+const previewAlt = isLab ? 'Where Do Accurate CNNs Fail? Research film cover' : atlas ? 'Beyond Accuracy — a handwritten nine classified as four' : 'Nazish Atta, Data Scientist and AI/ML Researcher';
 const person = {
 	'@type': 'Person',
 	'@id': home + '#person',
@@ -56,6 +58,7 @@ const schema = { '@context': 'https://schema.org', '@graph': [person, website, p
 <!doctype html>
 <html lang="en" data-theme="dark">
 	<head>
+        {isLab && !labPublished && <meta name="robots" content="noindex,nofollow" />}
   {atlas && <meta property="article:published_time" content={publishedAt} />}
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -72,8 +75,8 @@ const schema = { '@context': 'https://schema.org', '@graph': [person, website, p
 		<meta property="og:url" content={canonicalUrl} />
 		<meta property="og:site_name" content="Nazish Atta" />
 		<meta property="og:image" content={preview} />
-		<meta property="og:image:width" content="1200" />
-		<meta property="og:image:height" content="630" />
+		<meta property="og:image:width" content={isLab ? "1920" : "1200"} />
+		<meta property="og:image:height" content={isLab ? "1080" : "630"} />
 		<meta property="og:image:alt" content={previewAlt} />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
@@ -95,7 +98,8 @@ const schema = { '@context': 'https://schema.org', '@graph': [person, website, p
 				<a href="/#research">Research</a>
 				<a href="/#projects">Projects</a>
 				<a href="/#insights">Insights</a>
-				<a href="/#tutorials">Tutorials</a>
+				{showLab && <a href={labUrl} aria-current={isLab ? 'page' : undefined}>Visual Lab</a>}
+                <a href="/#tutorials">Tutorials</a>
 			</nav>
 			<div class="header-actions">
 				<a class="header-contact" href="/#contact">Contact</a>

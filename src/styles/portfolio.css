@@ -404,3 +404,21 @@ main { overflow: clip; }
 .project-art--mlops .art-label, .project-art--streaming .art-label { fill: var(--background); }
 .project-art--som .map-cell-1 { opacity: .85; }
 .project-art--som .map-cell-2 { opacity: .9; }
+
+.primary-nav a[aria-current="page"] { color: var(--accent); }
+.hero-actions .lab-action { color: var(--teal); border-color: var(--teal); background: color-mix(in srgb,var(--teal) 9%,var(--background)); }
+.hero-actions .lab-action:hover { background: color-mix(in srgb,var(--teal) 18%,var(--background)); }
+@media(max-width: 920px) and (min-width: 761px) {
+  .primary-nav:has([href="/visual-lab/"]) { gap: 10px; }
+  .primary-nav:has([href="/visual-lab/"]) a { font-size: 12px; }
+}
+@media(max-width: 430px) {
+  .primary-nav:has([href="/visual-lab/"]) { display: grid; grid-template-columns: repeat(3,1fr); gap: 0; text-align:center; }
+  .primary-nav:has([href="/visual-lab/"]) a { padding-block: 6px; font-size: 12px; }
+  html:has(.lab-action), html:has(.primary-nav [href="/visual-lab/"]) { scroll-padding-top: 130px; }
+}
+@media(max-width: 570px), (min-width:761px) and (max-width:1100px) {
+  .hero-actions:has(.lab-action) {display:grid; grid-template-columns:repeat(2,minmax(0,1fr));}
+  .hero-actions:has(.lab-action) a { padding-inline: 5px; text-align: center; justify-content: center; }
+  .hero-actions .lab-action { grid-column: 1/-1; }
+}

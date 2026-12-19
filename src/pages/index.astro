@@ -1,4 +1,5 @@
 ---
+import { labUrl, showLab } from '../data/visualLab';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { getCollection } from 'astro:content';
@@ -32,7 +33,11 @@ const hasResume = existsSync(resolve(process.cwd(), 'public/documents/nazish-att
 				<div class="hero-actions">
 					<a class="button-primary" href="#research">View research <span aria-hidden="true">↗</span></a>
 					<a class="button-secondary" href="#projects">Explore projects</a>
-					{hasCv && <a class="button-secondary" href="/documents/nazish-atta-cv.pdf" download>CV (PDF)</a>}
+					{showLab && <a class="button-secondary lab-action" href={labUrl}>
+                        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor"/><path d="M8 5.8 14 10 8 14.2Z" fill="currentColor"/></svg>
+                        Explore Visual Lab
+                    </a>}
+                    {hasCv && <a class="button-secondary" href="/documents/nazish-atta-cv.pdf" download>CV (PDF)</a>}
 					{hasResume && <a class="button-secondary" href="/documents/nazish-atta-resume.pdf" download>Resume (PDF)</a>}
 				</div>
 				<div class="profile-links" aria-label="Professional profiles">
