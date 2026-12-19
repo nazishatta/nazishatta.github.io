@@ -1,0 +1,46 @@
+---
+import { time, type Publication } from '../../data/visualLab';
+const {film,title} = Astro.props as {film: NonNullable<Publication['film']>;title:string};
+---
+<lab-screen>
+  <video controls playsinline preload="none" poster={film.poster} src={film.src} aria-label={title}>
+    <track kind="captions" src={film.captions} srclang="en" label="English · additional captions"/>
+  </video>
+  {film.chapters && <div class="chapters" role="group" aria-label="Play from chapter" data-pending>
+    {film.chapters.map(([at,name])=><button type="button" data-at={at}><span>{time(at)}</span> {name}</button>)}
+  </div>}
+  <details><summary>Read the narration transcript</summary><p>{film.transcript}</p></details>
+</lab-screen>
+<script>
+customElements.define('lab-screen',class extends HTMLElement {
+  connectedCallback() {
+    const video = this.querySelector('video')!;
+    const chapters = this.querySelector<HTMLElement>('.chapters');
+    if (!chapters) return;
+    chapters.removeAttribute('data-pending');
+    const buttons = [...chapters.querySelectorAll('button')];
+    for(const button of buttons) button.onclick = () => {
+      const seek = () => { video.currentTime = Number(button.dataset.at); };
+      if(video.readyState) seek();
+      else video.onloadedmetadata = () => {seek(); video.onloadedmetadata = null;};
+      video.play().catch(()=>video.focus());
+    };
+    video.ontimeupdate = () => buttons.forEach((button,i)=>{
+      const active = video.currentTime >= Number(button.dataset.at) &&
+        (!buttons[i+1] || video.currentTime < Number(buttons[i+1].dataset.at));
+      button.setAttribute('aria-current',String(active));
+    });
+  }
+});
+</script>
+<style>
+lab-screen{display:block;min-width:0}
+video{display:block;width:100%;aspect-ratio:16/9;background:black;border-radius:12px}
+.chapters{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:14px 0}
+button{font:500 13px var(--font);padding:9px 2px;border:none;border-top:2px solid var(--border);background:none;text-align:left;color:var(--text);cursor:pointer}
+button span{display:block;font:12px ui-monospace,monospace;color:var(--teal);margin-bottom:5px}
+button:is(:hover,[aria-current=true]){border-color:var(--teal);color:var(--teal)}
+summary{color:var(--accent);cursor:pointer;font-size:14px;padding:8px 0}
+details p{max-width:70ch;line-height:1.75;color:var(--text-secondary)}
+@media(max-width:620px){.chapters{grid-template-columns:repeat(3,1fr)}}
+</style>

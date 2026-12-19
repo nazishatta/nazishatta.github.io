@@ -1,0 +1,17 @@
+---
+import type { Publication } from '../../data/visualLab';
+import { archive } from '../atlas/archive';
+const {item} = Astro.props as {item: Publication};
+const [digits] = archive().data;
+---
+{item.preview ? <svg viewBox="0 0 162 147" aria-hidden="true">
+  {item.preview === 'map' ? digits.cells.map(u =>
+    <path transform={`translate(${8+10*u.x},${134-10*u.y})`} d="M0 -5.2 4.5 -2.6 4.5 2.6 0 5.2 -4.5 2.6 -4.5 -2.6Z"
+      fill={u.h?'var(--amber)':'var(--accent)'} fill-opacity={u.h?1:.16+Math.sqrt(u.e/u.n)} />)
+    : digits.thresholds.map(([,alarm,detected],i)=>
+      <g transform={`translate(7,${16+i*28})`}>
+        <path d="M0 0H148" stroke="var(--border)" stroke-width="2"/>
+        <rect y="-5" width={148*detected} height="5" rx="2" fill="var(--teal)"/>
+        <circle cy="5" cx={148*alarm} r="3.5" fill="var(--accent)"/>
+      </g>)}
+</svg> : (item.image || item.film) && <img src={item.image ?? item.film?.poster} alt="" loading="lazy" />}

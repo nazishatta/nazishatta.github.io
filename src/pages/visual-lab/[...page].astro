@@ -1,88 +1,88 @@
 ---
 import SiteLayout from '../../components/SiteLayout.astro';
-import Film from '../../components/atlas/Film.astro';
-import { showLab, films, experiments } from '../../data/visualLab';
-import { archive } from '../../components/atlas/archive';
+import { showLab, labUrl, publications, categories, description, urlFor, time, type Publication } from '../../data/visualLab';
+import Entry from '../../components/lab/Entry.astro';
+import Screen from '../../components/lab/Screen.astro';
+import Artwork from '../../components/lab/Artwork.astro';
+import '../../styles/lab.css';
 
 export function getStaticPaths() {
-  return showLab ? [{ params: { page: undefined } }] : [];
+  return showLab ? [undefined,...publications.map(p=>p.slug)].map(page=>({params:{page}})) : [];
 }
-const description = 'Exploring artificial intelligence, machine learning and data science through animated storytelling and interactive scientific experiments.';
-const [digits] = archive().data;
+const item = publications.find(p=>p.slug===Astro.params.page);
+const film = item?.film;
+const active = categories.filter(c=>publications.some(p=>p.categories.includes(c)));
+const cover = (item ?? publications[0])?.film;
+const absolute = (path:string) => new URL(path,Astro.site).href;
+const video = film && item && {
+  '@type':'VideoObject', name:item.title, description:item.summary, thumbnailUrl:absolute(film.poster),
+  uploadDate:film.uploaded, contentUrl:absolute(film.src), duration:`PT${film.duration}S`,
+  transcript:film.transcript, inLanguage:'en', keywords:item.topics.join(', '),
+};
+const related = item?.related.map(slug=>publications.find(p=>p.slug===slug)).filter((p):p is Publication=>!!p) ?? [];
 ---
-<SiteLayout title="Visual Lab | Nazish Atta" description={description}>
-  <div class="page-width lab">
-    <header>
-      <h1>Visual <span>Lab</span></h1>
-      <p>{description}</p>
-    </header>
-    {films.map(({media, title, category, duration, summary, article}) => (
-      <section class="screening">
-        <div class="player">
-          {media.kind === 'nnsom' ? <Film /> : media.kind === 'video' ?
-            <video controls playsinline preload="none" poster={media.poster} src={media.src} aria-label={title}>
-              <track kind="captions" label="English" srclang="en" src={media.captions} default />
-            </video> :
-            <a class="button-secondary" href={'https://www.youtube.com/watch?v=' + encodeURIComponent(media.videoId)}>Watch on YouTube ↗</a>}
-        </div>
-        <div>
-          <p class="section-kicker">{category}　 /　 {duration}</p>
-          <h2>{title}</h2>
-          <p>{summary}</p>
-          {article && <a class="button-primary" href={article.href}>{article.label} <span aria-hidden="true">↗</span></a>}
-        </div>
-      </section>
-    ))}
-    <section class="experiments">
-      <p class="section-kicker">Interactive experiments</p>
-      <h2>Explore the evidence</h2>
-      <div class="links">
-        {experiments.map(({title,href,summary,visual}) => (
-          <a href={href}>
-            {visual && <svg viewBox="0 0 162 147" aria-hidden="true">
-              {visual === 'map' ? digits.cells.map(u =>
-                <path transform={`translate(${8+10*u.x},${134-10*u.y})`} d="M0 -5.2 4.5 -2.6 4.5 2.6 0 5.2 -4.5 2.6 -4.5 -2.6Z"
-                  fill={u.h?'var(--amber)':'var(--accent)'} fill-opacity={u.h?1:.16+Math.sqrt(u.e/u.n)} />)
-                : digits.thresholds.map(([,alarm,detected],i)=>
-                  <g transform={`translate(7,${16+i*28})`}>
-                    <path d="M0 0H148" stroke="var(--border)" stroke-width="2"/>
-                    <rect y="-5" width={148*detected} height="5" rx="2" fill="var(--teal)"/>
-                    <circle cy="5" cx={148*alarm} r="3.5" fill="var(--accent)"/>
-                  </g>)}
-            </svg>}
-            <div><h3>{title} <span aria-hidden="true">↗</span></h3><p>{summary}</p></div>
-          </a>
-        ))}
-      </div>
-    </section>
+<SiteLayout title={item ? item.title+' | Visual Lab · Nazish Atta' : 'Visual Lab | Nazish Atta'}
+ description={item?.summary ?? description} video={video} social={cover && {image:cover.poster,alt:item?.title ?? publications[0].title}}>
+<main-lab class="page-width lab">
+{!item ? <>
+  <header class="mast">
+    <div><h1>Visual <span>Lab</span></h1>
+    <p class="tagline">Complex ideas. <em>Visually explained.</em></p></div>
+    <svg viewBox="0 0 420 160" aria-hidden="true" class="waves">
+      {Array.from({length:28},(_,i)=>
+        <path d={`M0 ${85+i} C100 ${125-i*5},125 ${-100+i*8},220 ${80+i*1.6} S320 ${-10+i*7},420 ${50+i}`}
+          stroke={i<14?'var(--accent)':'var(--teal)'} opacity={.35+i*.018} style={`--i:${i}`}/>)}
+    </svg>
+    <p class="intro">{description}</p>
+  </header>
+  <div class="filters" data-pending>
+    <div role="group" aria-label="Filter publications">
+      {['All',...active].map((c,i)=><button aria-pressed={i===0?'true':'false'} data-filter={c}>{c}</button>)}
+    </div>
+    <output aria-live="polite">{publications.length} works</output>
   </div>
+  {publications.map((entry,index)=><Entry item={entry} index={index} featured={index===0}/>)}
+</> : <>
+  <header class="detail">
+    <a href={labUrl}>← Visual Lab</a>
+    <div class="line">{item.categories[0]} {film && <span>{time(film.duration)}　 /　 {film.specs}</span>}</div>
+    <h1>{item.title}</h1>
+    <p class="intro">{item.summary}</p>
+  </header>
+  {film ? <Screen film={film} title={item.title}/> :
+    <div class="demo"><Artwork item={item}/>{item.experiment && <a class="button-primary" href={item.experiment.href}>{item.experiment.label} →</a>}</div>}
+  <div class="notes">
+    <section><h2>{film?'Film notes':'Field notes'}</h2>
+      {item.notes.map(note=><p>{note}</p>)}
+    </section>
+    <aside><h3>Topics</h3><p>{item.topics.join(' · ')}</p>
+      {item.credit && <><h3>Research credits</h3><p>{item.credit}</p></>}
+      {item.links.length>0 && <><h3>References &amp; further reading</h3>{item.links.map(link=><a href={link.href}>{link.label} ↗</a>)}</>}
+    </aside>
+  </div>
+  {related.length>0 && <section><h2>Continue exploring</h2>
+    {related.map(entry=><Entry item={entry} index={publications.indexOf(entry)}/>)}
+  </section>}
+</>}
+</main-lab>
 </SiteLayout>
-
-<style>
-.lab {padding-block:clamp(32px,6vw,84px) 84px}
-header,.screening,.links,.links a {display:grid; align-items:center;gap:clamp(20px,4vw,58px)}
-header {grid-template-columns:1fr 1.2fr;margin-bottom:clamp(28px,4vw,52px)}
-h1,h2,h3,p {margin:0}
-h1 {font-size:clamp(48px,6vw,84px);line-height:1;letter-spacing:-.055em}
-h1 span,h3 span {color:var(--accent)}
-p:not(.section-kicker) {color:var(--text-secondary);line-height:1.65;font-size:16px}
-header p:not(.section-kicker) {font-size:clamp(17px,1.6vw,21px);max-width:600px}
-.screening {grid-template-columns:minmax(0,1.8fr) minmax(270px,1fr);background:var(--surface);border:1px solid var(--border);border-radius:20px; padding:clamp(16px,2.5vw,34px);box-shadow:var(--shadow)}
-.player :global(figure) {margin:0}
-.player :global(video) {display:block;aspect-ratio:16/9;width:100%;background:black;border-radius:10px}
-.player :global(figcaption) {display:none}
-.player :global(details) {margin-top:12px;color:var(--text-secondary);font-size:14px;line-height:1.65}
-.player :global(summary) {color:var(--accent);cursor:pointer}
-h2 {font-size:clamp(28px,3vw,40px);letter-spacing:-.035em;line-height:1.13;margin:14px 0 18px}
-.button-primary {margin-top:22px}
-.experiments {margin-top:clamp(42px,6vw,84px)}
-.links {grid-template-columns:1fr 1fr;gap:18px;align-items:stretch;margin-top:28px}
-.links a {grid-template-columns:30% 1fr;gap:22px;padding:clamp(16px,2vw,28px);border-radius:16px;background:var(--surface);border:1px solid var(--border)}
-.links a:hover {border-color:var(--accent)}
-.links svg {width:100%}
-.links p:not(.section-kicker) {font-size:14px;margin-top:10px}
-h3 {font-size:21px;letter-spacing:-.02em}
-@media(max-width:900px){.screening,.links{grid-template-columns:1fr}.links svg{max-height:120px}}
-@media(max-width:700px){header{grid-template-columns:1fr}.links a{gap:14px;grid-template-columns:25% 1fr}h3{font-size:18px}}
-@media(max-width:400px){.links a{grid-template-columns:1fr}.links svg{height:88px}}
-</style>
+<script>
+const filters = document.querySelector<HTMLElement>('.lab .filters');
+if(filters){
+  const entries = document.querySelectorAll<HTMLElement>('.lab [data-categories]');
+  const buttons = filters.querySelectorAll('button');
+  filters.removeAttribute('data-pending');
+  for(const button of buttons) button.onclick=()=>{
+    const category=button.dataset.filter;
+    let count=0;
+    buttons.forEach(b=>b.setAttribute('aria-pressed', String(b===button)));
+    entries.forEach(entry=>{
+      entry.hidden=category!=='All' && !JSON.parse(entry.dataset.categories!).includes(category);
+      if(entry.hidden)entry.querySelector('video')?.pause();
+      else count++;
+    });
+    filters.querySelector('output')!.value=count+(count===1?' work':' works');
+  };
+  buttons[0].click();
+}
+</script>

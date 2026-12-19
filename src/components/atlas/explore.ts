@@ -18,54 +18,21 @@ document.querySelectorAll<HTMLElement>('[data-chart]').forEach(root=>{
  training:['Hotspot test error','Overall test error','Outside hotspots'],
  threshold:['90th','95th','97.5th','99th','99.5th']
  };
- if(id==='pipeline'||id==='learn'||id==='distance'){
-   const steps=id==='pipeline'?['Input · 28 × 28','Convolution · 6 channels','Pooling & convolution · 16 channels','Dense · 120','Embedding · 84','Closest prototype · unit 37']:
-   id==='learn'?['Present an embedding','Find the nearest prototype','Include its neighbors','Adjust the prototypes']:['Near','Intermediate','Far'];
-   root.innerHTML='<div class="motion"></div>'+steps.map((s,i)=>`<button>${i+1} · ${s}</button>`).join('')+(id==='distance'?'':'<button>Play</button>')+'<p aria-live="polite"></p>';
+ if(id==='pipeline'||id==='learn'){
+   mountMotion(root,JSON.parse(document.querySelector('#sample-pixels')!.textContent!));
+   return;
+ }
+ if(id==='distance'){
+   root.innerHTML='<div class="motion"><svg viewBox="0 0 420 166" aria-hidden="true" fill="#b09aff"><circle cx="70" cy="80" r="14"/><line x1="70" y1="80" x2="100" y2="80" stroke="#e8b875" stroke-width="3" stroke-dasharray="4 4"/><circle cx="100" cy="80" r="7" fill="#78c8ba"/><text x="70" y="122" text-anchor="middle">Prototype</text></svg></div><button>Near</button><button>Intermediate</button><button>Far</button><p aria-live="polite"></p>';
    const buttons=root.querySelectorAll('button');
-   const board=root.querySelector('.motion')!;
-   let timer=0,step=0;
-   const show=(i:number)=>{
-     const previous=step;
-     step=i;
-     steps.forEach((_,j)=>buttons[j].setAttribute('aria-pressed',String(i===j)));
-     const group=(n:number,svg:string)=>`<g opacity="${i===n?1:.35}">${svg}</g>`;
-     const array=(n:number,fn:(j:number)=>string)=>Array.from({length:n},(_,j)=>fn(j)).join('');
-     const x=100+80*i;
-     const proto=[[80,90],[140,55],[200,90],[260,55],[320,90]];
-     const nine=document.querySelector('.specimen svg')!.innerHTML;
-     board.innerHTML=`<svg viewBox="0 0 420 166" aria-hidden="true" fill="#b09aff">${id==='pipeline'?
-      '<path d="M20 82H399" stroke="#77728e" stroke-dasharray="3 4"/>'+group(0,'<g transform="translate(0 51) scale(2.2)">'+nine+'</g>')+
-      [6,16].map((n,k)=>group(k+1,array(n,j=>`<rect x="${68+k*76+j*(k?2:5)}" y="${49+j*(k?1:3)}" width="37" height="50" fill="#302444" stroke="#c1a5ff" stroke-width=".8"/>`))).join('')+
-      [120,84].map((n,k)=>group(k+3,array(n,j=>`<circle cx="${221+k*55+(j%6)*5}" cy="${82+(Math.floor(j/6)-n/12)*6}" r="1.8" fill="#81deca"/>`))).join('')+
-      group(5,array(25,j=>`<polygon points="${hex}" transform="translate(${349+j%5*13+Math.floor(j/5)%2*6.5} ${59+Math.floor(j/5)*11.3}) scale(.59)" fill="${j===12?'#ffc079':'#776594'}"/>`)):
-      id==='distance'?`<circle cx="70" cy="80" r="14"/><path d="M70 80H${x}" stroke="#e8b875" stroke-width="3" stroke-dasharray="4 4"/><circle cx="${x}" cy="80" r="7" fill="#78c8ba"/><text x="70" y="122" text-anchor="middle">Prototype</text>`:
-      array(5,j=>{const [a,b]=proto[j],k=i===3?[.04,.24,.55,.24,.04][j]:0;return `<path d="M${a} ${b}L${a+k*(213-a)} ${b+k*(127-b)}" stroke="white" stroke-dasharray="2 2"/><circle cx="${a+k*(213-a)}" cy="${b+k*(127-b)}" r="10" fill="${i>=1&&j===2?'#ffc178':i>=2&&Math.abs(j-2)===1?'#bd9aff':'#717189'}"/>`})+'<circle cx="213" cy="127" r="6" fill="#78c8ba"/>'}</svg>`;
-     if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-       if(id==='learn' && i===3){
-         board.querySelectorAll('circle').forEach((dot,j)=>{
-           if(j<proto.length)dot.animate([
-             {transform:'translate('+(proto[j][0]-dot.cx.baseVal.value)+'px, '+(proto[j][1]-dot.cy.baseVal.value)+'px)'},
-             {transform:'translate(0,0)'}
-           ],{duration:900,easing:'ease-in-out'});
-         });
-       }
-       if(id==='distance')board.querySelectorAll('circle')[1].animate([
-         {transform:'translateX('+80*(previous-i)+'px)'},{transform:'translateX(0)'}
-       ],{duration:400});
-       if(id==='pipeline')board.querySelectorAll('svg > g')[i]?.querySelectorAll('circle,rect,polygon').forEach((shape,j)=>{
-         shape.animate([{opacity:0},{opacity:1}],{duration:380,delay:j*5,fill:'backwards'});
-       });
-     }
-     root.querySelector('p')!.textContent=steps[i]+' · '+(id==='pipeline'?['The original nine enters the classifier.','Each sheet stands for a learned filter output.','Pooling reduces spatial resolution.','Features combine in a fully connected layer.','Each dot stands for one coordinate. Training statistics rescale this vector.','The excerpt highlights the match on the frozen map.'][i]:id==='distance'?'Illustrative distance = '+(x-70)/10+' units. The teal point is the embedding.':['Teal marks the incoming observation.','Amber marks the winning prototype.','Lavender marks neighboring prototypes.','The prototype vectors move by different amounts. Grid addresses stay fixed.'][i]);
-   };
-   const stop=()=>{clearInterval(timer);timer=0;if(buttons[steps.length])buttons[steps.length].textContent='Play'};
-   buttons.forEach((b,i)=>b.onclick=()=>{
-     if(i<steps.length){stop();show(i);return}
-     if(timer){stop();return}
-     if(step===steps.length-1)show(0);
-     b.textContent='Pause';timer=window.setInterval(()=>{show(step+1);if(step===steps.length-1)stop()},1600);
-   });show(0);return;
+   function select(i:number){
+     buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+     root.querySelectorAll('circle')[1].style.transform='translateX('+80*i+'px)';
+     root.querySelector('line')!.style.transform='scaleX('+(30+80*i)/30+')';
+     root.querySelector('p')!.textContent='Illustrative distance = '+(3+8*i)+' units. The teal point is the embedding.';
+   }
+   buttons.forEach((b,i)=>b.onclick=()=>select(i));
+   select(0);return;
  }
  root.innerHTML=control('Dataset',['MNIST','Fashion-MNIST'])+(layers[id!]?control(id==='threshold'?'Training percentile':'View',layers[id!]):'')+(id==='map'?'<button>↩ Original nine · 37</button>':'')+'<div class="plot"></div>';
  const plot=root.querySelector<HTMLElement>('.plot')!;
@@ -98,7 +65,12 @@ document.querySelectorAll<HTMLElement>('[data-chart]').forEach(root=>{
       node.onclick=()=>pin(j);node.onfocus=()=>pin(j);
       node.onkeydown=e=>{
        const delta:Record<string,number>={ArrowLeft:-1,ArrowRight:1,ArrowUp:15,ArrowDown:-15,Enter:0,' ':0};
-       if(e.key in delta){e.preventDefault();const next=j+delta[e.key];if(nodes[next]){pin(next);nodes[next].focus()}}
+       if(e.key in delta){
+         e.preventDefault();
+         const next=j+delta[e.key];
+         if(Math.abs(delta[e.key])===1 && Math.floor(next/15)!==Math.floor(j/15))return;
+         if(nodes[next]){pin(next);nodes[next].focus()}
+       }
       }
     });input.onchange=()=>pin(cells[input.valueAsNumber]?input.valueAsNumber:selected);pin(selected);
     root.querySelector('button')!.onclick=()=>{dataset=layer=0;selects.forEach(s=>s.selectedIndex=0);selected=37;draw()};

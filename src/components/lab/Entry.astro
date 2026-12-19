@@ -1,0 +1,21 @@
+---
+import {urlFor,time,type Publication} from '../../data/visualLab';
+import Artwork from './Artwork.astro';
+import Screen from './Screen.astro';
+const {item, index, featured=false} = Astro.props as {item:Publication;index:number;featured?:boolean};
+---
+<article class:list={['entry',{featured: featured && item.film}]} data-categories={JSON.stringify(item.categories)}>
+  {featured && item.film ? <Screen film={item.film} title={item.title}/> :
+    <div class="art"><Artwork item={item}/></div>}
+  <div class="copy">
+    <div class="line"><span>{String(index+1).padStart(2,'0')} / {item.categories[0]}</span>{item.film && <span>{time(item.film.duration)}</span>}</div>
+    <h2><a href={urlFor(item)}>{item.title}</a></h2>
+    <p>{item.summary}</p>
+    {item.film && <div class="spec">{item.film.specs}</div>}
+    <div class="actions">
+      <a class="card-link" href={urlFor(item)}>{item.film?'Film notes':'Field notes'} <span aria-hidden="true">↗</span></a>
+      {item.experiment && <a class="card-link" href={item.experiment.href}>Launch experiment →</a>}
+      {featured && item.links[0] && <a class="card-link" href={item.links[0].href}>Read the article →</a>}
+    </div>
+  </div>
+</article>

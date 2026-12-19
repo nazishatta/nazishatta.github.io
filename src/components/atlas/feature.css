@@ -86,3 +86,13 @@
 .atlas .operating.key{font-size:15px;padding:10px}
 .operating.key>span:nth-child(2){display:flex;justify-content:space-between}
 }
+.atlas canvas{display:block;width:100%;max-width:720px;margin:auto;border-radius:12px}
+.transport .rail{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.atlas .rail input{min-width:70px;flex:1;padding:0;accent-color:#c3a5ff}
+.transport time{font:13px ui-monospace,monospace;color:#bcb7ca}
+.transport p{min-height:4.8em;margin:10px 0}
+.atlas .steps button{font-size:13px;margin:2px;padding:6px}
+.atlas .rail button:first-child{background:#c3a5ff;color:#14111b;min-width:88px}
+.atlas #distance line{transform-origin:70px 80px}
+@media(prefers-reduced-motion:no-preference){.atlas #distance :is(line,circle){transition:transform .4s}}
+@media(max-width:560px){.transport p{min-height:8em;font-size:14px}.transport time{width:100%;text-align:right}.atlas .steps button{font-size:12px}}

@@ -54,7 +54,7 @@ The nine begins as 784 brightness values. To a convolutional neural network, or 
 Our LeNet-5-based classifier combined convolution and pooling, which reduces spatial resolution, with fully connected layers. By the time the image reached the second-to-last layer, the network had distilled it into **84 numbers**. The final layer used those numbers to score the ten possible classes.
 
 <Chart id="pipeline" title="Follow the nine through the network" source="01 / Schematic · Phase 1 architecture">
-The input is sample 28422. Sheets and dots illustrate layer dimensions. They do not encode measured activations. The final excerpt marks the recorded match on the map.
+The input is sample 28422. The edge maps use an illustrative filter on the actual pixels, with brightness normalized per panel. These are schematic activations, not the trained model’s outputs. Dots represent dimensions. The final grid marks the recorded match on the map.
 </Chart>
 
 We stopped just before the final decision and kept those 84 numbers. This vector, called an *embedding*, gives us a way to compare images using features the classifier learned while trying to tell the classes apart.

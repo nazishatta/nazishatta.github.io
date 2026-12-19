@@ -3,12 +3,14 @@ import {archive} from './archive';
 const {pixels} = archive();
 // Inline only on the rendered route. Astro otherwise emits unused draft bundles.
 import css from './feature.css?inline';
+import motion from './motion.ts?raw';
 import source from './explore.ts?raw';
 import { stripTypeScriptTypes } from 'node:module';
 const {title,description}=Astro.props;
 ---
 <style is:inline set:html={css}></style>
 <article class="atlas">
+<script type="application/json" id="sample-pixels" is:inline set:html={JSON.stringify(pixels)}></script>
 <header class="spread">
 <div>
 <a href="/insights/">Research insights</a>　 /　 An atlas of errors
@@ -27,4 +29,4 @@ const {title,description}=Astro.props;
 </header>
 <slot/>
 </article>
-<script type="module" is:inline set:html={stripTypeScriptTypes(source)}></script>
+<script type="module" is:inline set:html={stripTypeScriptTypes(motion + "\n" + source)}></script>

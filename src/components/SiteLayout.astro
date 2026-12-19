@@ -1,11 +1,13 @@
 ---
 import { labPublished, labUrl, showLab } from '../data/visualLab';
-const isLab = Astro.url.pathname === labUrl;
+const isLab = Astro.url.pathname.startsWith(labUrl);
 import { profileLinks } from '../data/portfolio';
 import '../styles/portfolio.css';
 import 'katex/dist/katex.min.css';
 
 interface Props {
+ social?: { image: string; alt: string };
+ video?: Record<string, unknown>;
  atlas?: boolean;
  publishedAt?: string;
 	title?: string;
@@ -13,7 +15,7 @@ interface Props {
 }
 
 const {
-	atlas = false, publishedAt,
+	atlas = false, publishedAt, social, video,
  title = 'Nazish Atta | Data Scientist & AI/ML Researcher',
 	description = 'Data Scientist and AI/ML Researcher exploring trustworthy AI, healthcare AI, reliable machine learning, and data engineering.',
 } = Astro.props;
@@ -21,8 +23,8 @@ if (!Astro.site) throw new Error('Set site in astro.config.mjs to generate produ
 const home = Astro.site.href;
 const canonicalUrl = new URL(Astro.url.pathname, home).href;
 const isArticle = Astro.url.pathname.split('/').filter(Boolean).length === 2;
-const preview = new URL(isLab ? '/research-media/poster.png' : atlas ? '/research-media/social.png' : '/social-preview.png', home).href;
-const previewAlt = isLab ? 'Where Do Accurate CNNs Fail? Research film cover' : atlas ? 'Beyond Accuracy — a handwritten nine classified as four' : 'Nazish Atta, Data Scientist and AI/ML Researcher';
+const preview = new URL(social?.image ?? (atlas ? '/research-media/social.png' : '/social-preview.png'), home).href;
+const previewAlt = social?.alt ?? (atlas ? 'Beyond Accuracy — a handwritten nine classified as four' : 'Nazish Atta, Data Scientist and AI/ML Researcher');
 const person = {
 	'@type': 'Person',
 	'@id': home + '#person',
@@ -38,8 +40,9 @@ const website = {
 	author: { '@id': person['@id'] },
 };
 const page = {
-	'@type': isArticle ? 'Article' : canonicalUrl === home ? 'ProfilePage' : 'CollectionPage',
+	'@type': video ? 'WebPage' : isArticle ? 'Article' : canonicalUrl === home ? 'ProfilePage' : 'CollectionPage',
 	url: canonicalUrl,
+ ...(video && { mainEntity: video }),
  ...(atlas && { datePublished: publishedAt, video: { '@type': 'VideoObject', name: 'Where Do Accurate CNNs Fail?', duration: 'PT60S', uploadDate: publishedAt, description,
     thumbnailUrl: new URL('/research-media/poster.png', home).href,
     contentUrl: new URL('/research-media/film.mp4', home).href },
@@ -50,7 +53,7 @@ const page = {
 	isPartOf: { '@id': website['@id'] },
 	author: { '@id': person['@id'] },
 	...(canonicalUrl === home && { mainEntity: { '@id': person['@id'] } }),
-	...(isArticle && { headline: title.split(' | ')[0] }),
+	...(isArticle && !video && { headline: title.split(' | ')[0] }),
 };
 const schema = { '@context': 'https://schema.org', '@graph': [person, website, page] };
 ---
@@ -69,14 +72,14 @@ const schema = { '@context': 'https://schema.org', '@graph': [person, website, p
 		<link rel="canonical" href={canonicalUrl} />
 		<link rel="icon" type="image/svg+xml" href="/nazish-mark.svg" />
 		<link rel="alternate" type="application/rss+xml" title="Nazish Atta: Research Insights & Tutorials" href="/rss.xml" />
-		<meta property="og:type" content={isArticle ? 'article' : 'website'} />
+		<meta property="og:type" content={video ? 'video.other' : isArticle ? 'article' : 'website'} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonicalUrl} />
 		<meta property="og:site_name" content="Nazish Atta" />
 		<meta property="og:image" content={preview} />
-		<meta property="og:image:width" content={isLab ? "1920" : "1200"} />
-		<meta property="og:image:height" content={isLab ? "1080" : "630"} />
+		<meta property="og:image:width" content={social ? "1920" : "1200"} />
+		<meta property="og:image:height" content={social ? "1080" : "630"} />
 		<meta property="og:image:alt" content={previewAlt} />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
