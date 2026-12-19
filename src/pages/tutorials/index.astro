@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import ArticleCard from '../../components/ArticleCard.astro';
+import SiteLayout from '../../components/SiteLayout.astro';
+
+const entries = (await getCollection('tutorials', ({ data }) => data.published))
+	.sort((first, second) => second.data.pubDate.valueOf() - first.data.pubDate.valueOf());
+---
+
+<SiteLayout title="Technical Tutorials | Nazish Atta" description="Technical tutorials in machine learning, statistics, trustworthy AI, and data engineering by Nazish Atta.">
+	<section class="article-top">
+		<div class="page-width">
+			<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Technical tutorials</span></nav>
+			
+			<h1 class="section-title">Technical <span>tutorials</span></h1>
+			<p class="article-description">Work through model evaluation in Python with small examples you can run and modify.</p>
+		</div>
+	</section>
+	<section class="section">
+		<div class="page-width">
+			{entries.length > 0 ? <div class="writing-grid">{entries.map((entry) => <ArticleCard entry={entry} collection="tutorials" />)}</div> : <p class="empty-state">No published tutorials yet. Draft entries remain unpublished until their frontmatter sets published to true.</p>}
+		</div>
+	</section>
+</SiteLayout>

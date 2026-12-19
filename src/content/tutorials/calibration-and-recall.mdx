@@ -1,0 +1,67 @@
+---
+title: 'Calculate recall and Brier score in Python'
+description: 'Use six predictions to see how changing a decision threshold affects recall while the Brier score stays fixed.'
+pubDate: 2026-12-18
+published: true
+category: Model Evaluation
+tags: [Python, Healthcare AI, Applied Statistics, Calibration]
+thumbnail: /visuals/calibration-tutorial.svg
+thumbnailAlt: Schematic calibration plot, explicitly illustrative and not measured project data.
+visualProvenance: Conceptual illustration
+readingTime: 2
+featured: true
+citations:
+  - title: 'scikit-learn recall_score reference'
+    url: 'https://scikit-learn.org/stable/modules/generated/sklearn.metrics.recall_score.html'
+  - title: 'scikit-learn brier_score_loss reference'
+    url: 'https://scikit-learn.org/stable/modules/generated/sklearn.metrics.brier_score_loss.html'
+  - title: 'ECG trustworthiness project'
+    url: 'https://github.com/nazishatta/Beyond-Accuracy-ECG-Trustworthiness'
+---
+
+Accuracy is a useful summary, but it does not show how many positive cases were missed or whether predicted probabilities match observed frequencies. This tutorial shows how to calculate **positive-class recall** and **Brier score** from labels and predicted probabilities.
+
+The code is a general evaluation pattern. It does not reproduce the ECG project's reported results; reproducing those requires its data, split, and full pipeline.
+
+## 1. Keep probabilities and labels aligned
+
+`y_true` should contain the held-out binary labels. `y_probability` should contain the model's predicted probability for class `1`, in the same row order. Use predictions from a test set that was not used for fitting or threshold selection.
+
+```python
+import numpy as np
+from sklearn.metrics import brier_score_loss, recall_score
+
+y_true = np.array([0, 1, 1, 0, 1, 0])
+y_probability = np.array([0.12, 0.81, 0.42, 0.24, 0.73, 0.18])
+
+threshold = 0.50
+y_predicted = (y_probability >= threshold).astype(int)
+
+recall = recall_score(y_true, y_predicted, pos_label=1)
+brier = brier_score_loss(y_true, y_probability)
+
+print(f"Positive-class recall: {recall:.3f}")
+print(f"Brier score: {brier:.3f}")
+```
+
+At a threshold of 0.50, the model catches two of three positives. The code prints a recall of `0.667` and a Brier score of `0.092`. Try setting `threshold = 0.40` and rerunning the example. The case scored 0.42 now counts as a true positive, so recall reaches `1.000`. The Brier score stays the same because the probabilities have not changed.
+
+## 2. Interpret the two values separately
+
+Recall is the proportion of actual positive cases identified:
+
+$$
+\mathrm{Recall} = \frac{TP}{TP+FN}.
+$$
+
+The Brier score is the mean squared difference between each probability and its binary outcome:
+
+$$
+\mathrm{Brier} = \frac{1}{N}\sum_{i=1}^{N}(p_i-y_i)^2.
+$$
+
+Lower Brier score is better for the evaluated observations, but it is not a guarantee of calibration across every subgroup or future population. A reliability diagram and a calibration summary can add useful detail.
+
+## 3. Report the evaluation context
+
+Alongside either metric, document the positive-class definition, test population, split strategy, threshold, and the number of positive cases. For high-stakes settings, include confusion counts and subgroup analysis where justified, and avoid treating retrospective metrics as clinical validation.

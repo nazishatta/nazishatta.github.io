@@ -1,0 +1,30 @@
+---
+import { getCollection, render } from 'astro:content';
+import SiteLayout from '../../components/SiteLayout.astro';
+
+export async function getStaticPaths() {
+	const entries = await getCollection('tutorials', ({ data }) => data.published);
+	return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<SiteLayout title={`${entry.data.title} | Nazish Atta`} description={entry.data.description}>
+	<article>
+		<header class="article-top">
+			<div class="page-width">
+				<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/tutorials/">Technical tutorials</a><span aria-hidden="true">/</span><span>{entry.data.category}</span></nav>
+				<p class="section-kicker">{entry.data.category}</p>
+				<h1 class="article-title">{entry.data.title}</h1>
+				<p class="article-description">{entry.data.description}</p>
+				<div class="article-meta"><time datetime={entry.data.pubDate.toISOString()}>{entry.data.pubDate.toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' })}</time><span>{entry.data.readingTime} min read</span>{entry.data.tags.map((tag) => <span>{tag}</span>)}</div>
+			</div>
+		</header>
+		<div class="page-width">
+			<div class="article-content"><Content /></div>
+			{entry.data.citations.length > 0 && <aside class="article-references"><h2>Sources &amp; references</h2><ul>{entry.data.citations.map((citation) => <li><a href={citation.url} target="_blank" rel="noreferrer">{citation.title}</a></li>)}</ul></aside>}
+		</div>
+	</article>
+</SiteLayout>

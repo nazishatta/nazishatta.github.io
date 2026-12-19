@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+	entry: CollectionEntry<'insights'> | CollectionEntry<'tutorials'>;
+	collection: 'insights' | 'tutorials';
+}
+
+const { entry, collection } = Astro.props;
+const href = `/${collection}/${entry.id}/`;
+const Heading = Astro.url.pathname === '/' ? 'h3' : 'h2';
+const label = collection === 'insights' ? 'Research insight' : 'Technical tutorial';
+---
+
+<article class="writing-card">
+	<div class="writing-art-link">
+		<img class="writing-art" src={entry.data.thumbnail} alt={entry.data.thumbnailAlt} loading="lazy" />
+		<span class="visual-provenance">{entry.data.visualProvenance}</span>
+	</div>
+	<div class="writing-card-body">
+		<div class="card-overline"><span>{label}</span><span>{entry.data.readingTime} min read</span></div>
+		<Heading><a href={href}>{entry.data.title}</a></Heading>
+		<p>{entry.data.description}</p>
+		<div class="tag-list">{entry.data.tags.slice(0, 3).map((tag: string) => <span>{tag}</span>)}</div>
+		<span class="card-link" aria-hidden="true">Read {collection === 'insights' ? 'insight' : 'tutorial'} <span aria-hidden="true">↗</span></span>
+	</div>
+</article>

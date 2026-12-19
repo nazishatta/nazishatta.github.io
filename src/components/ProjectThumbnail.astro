@@ -1,0 +1,35 @@
+---
+interface Props {
+	kind: string;
+}
+
+const { kind } = Astro.props;
+const id = kind;
+const className = `project-art project-art--${kind}`;
+---
+
+<div class={className} aria-hidden="true">
+	<svg viewBox="0 0 600 280" role="presentation" focusable="false">
+		<defs>
+			<linearGradient id={`artWash-${id}`} x1="0" y1="0" x2="1" y2="1">
+				<stop offset="0" stop-color="var(--art-a, #9b8afb)" stop-opacity=".2" />
+				<stop offset="1" stop-color="var(--art-b, #6cc8ba)" stop-opacity=".05" />
+			</linearGradient>
+			<pattern id={`artDots-${id}`} width="19" height="19" patternUnits="userSpaceOnUse">
+				<circle cx="1" cy="1" r=".8" fill="currentColor" opacity=".15" />
+			</pattern>
+		</defs>
+		<rect width="600" height="280" fill={`url(#artWash-${id})`} />
+		<rect width="600" height="280" fill={`url(#artDots-${id})`} />
+		{kind === 'som' && <g>{Array.from({ length: 49 }, (_, index) => <rect x={206 + (index % 7) * 28} y={45 + Math.floor(index / 7) * 28} width="19" height="19" rx="3" class={`map-cell map-cell-${index % 5}`} />)}<path d="M194 244h211M194 244V35" class="art-axis" /></g>}
+		{kind === 'ecg' && <g><path d="M75 143h72l18-1 16-57 26 113 24-76 18 21h49l15-1 18-51 26 102 23-68 19 18h56" class="art-line" /><path d="M76 196h448M76 76v120" class="art-axis" /><path d="M105 78h8M105 110h8M105 142h8M105 174h8" class="art-tick" /></g>}
+		{kind === 'atlas' && <g><path d="M153 168 232 103l84 62 77-83 65 88M153 168l99 49 64-52 90 68 52-63" class="art-network" /><g class="art-nodes"><circle cx="153" cy="168" r="10"/><circle cx="232" cy="103" r="8"/><circle cx="316" cy="165" r="12"/><circle cx="393" cy="82" r="9"/><circle cx="458" cy="170" r="11"/><circle cx="252" cy="217" r="7"/><circle cx="406" cy="227" r="8"/><circle cx="510" cy="170" r="6"/></g></g>}
+		{kind === 'hazard' && <g><path d="M251 40c15 22 17 42 39 53 24 11 13 29 30 42 18 14 43 2 43 27 1 24 27 29 20 52-8 22-29 31-31 50M327 135l-38 12-29 31-35 5-23 27-27 4M365 95l36-16 37 9 23 25 36 8" class="art-map" /><circle cx="286" cy="163" r="8" class="art-hotspot"/><circle cx="371" cy="215" r="11" class="art-hotspot"/><circle cx="438" cy="113" r="6" class="art-hotspot"/><path d="M138 222h53M164 196v52" class="art-axis" /></g>}
+		{kind === 'mlops' && <g><path d="M140 140h100m0 0h105m0 0h105m-105 0v60m0-60v-60" class="art-network" /><rect x="90" y="111" width="50" height="58" rx="6" class="art-node"/><rect x="240" y="111" width="105" height="58" rx="6" class="art-node"/><rect x="450" y="111" width="70" height="58" rx="6" class="art-node"/><rect x="315" y="50" width="78" height="40" rx="6" class="art-node-alt"/><rect x="315" y="200" width="78" height="40" rx="6" class="art-node-alt"/><text x="115" y="146" class="art-label">DATA</text><text x="292" y="146" class="art-label">MODEL</text><text x="484" y="146" class="art-label">SERVE</text><text x="354" y="76" class="art-label">TRACK</text><text x="354" y="226" class="art-label">MONITOR</text></g>}
+		{kind === 'policy' && <g><rect x="158" y="48" width="174" height="190" rx="8" class="art-paper"/><path d="M188 83h108M188 101h94M188 120h110M188 157h79M188 176h98M188 195h68" class="art-text-line"/><circle cx="391" cy="103" r="24" class="art-node-alt"/><circle cx="461" cy="169" r="21" class="art-node"/><circle cx="373" cy="207" r="17" class="art-node"/><path d="m331 110 37-6m41 15 37 36m-60 39-12 1" class="art-network"/></g>}
+		{kind === 'warehouse' && <g><path d="M179 74h241l51 34-171 39-171-39z" class="art-layer art-layer-top"/><path d="m129 108 171 39v50l-171-39z" class="art-layer"/><path d="m471 108-171 39v50l171-39z" class="art-layer"/><path d="m129 158 171 39 171-39-171 76z" class="art-layer art-layer-bottom"/><text x="300" y="113" class="art-label">GOLD</text><text x="300" y="174" class="art-label">SILVER</text><text x="300" y="222" class="art-label">BRONZE</text></g>}
+		{kind === 'streaming' && <g><path d="M104 85h78m-78 48h78m-78 48h78m0-48h76m0-48v96m0-48h67m0 0h78m0-48v96m0-48h74" class="art-network"/><circle cx="104" cy="85" r="8" class="art-node"/><circle cx="104" cy="133" r="8" class="art-node"/><circle cx="104" cy="181" r="8" class="art-node"/><rect x="182" y="103" width="76" height="60" rx="8" class="art-node-alt"/><rect x="325" y="103" width="80" height="60" rx="8" class="art-node"/><rect x="477" y="103" width="40" height="60" rx="8" class="art-node-alt"/><text x="220" y="139" class="art-label">STREAM</text><text x="365" y="139" class="art-label">LAKE</text><text x="497" y="139" class="art-label">BI</text></g>}
+		{kind === 'fraud' && <g><path d="M92 216h410M92 216V55" class="art-axis"/><ellipse cx="250" cy="148" rx="92" ry="48" class="art-cluster"/><g class="art-normal">{[[190,141],[213,118],[227,158],[248,128],[270,167],[293,138],[309,156],[242,181],[183,174],[281,113],[328,146]].map(([x,y]) => <circle cx={x} cy={y} r="5" />)}</g><g class="art-positive"><circle cx="401" cy="92" r="7"/><circle cx="440" cy="139" r="6"/><circle cx="373" cy="192" r="6"/></g><path d="M394 82 360 62" class="art-hotline"/><text x="317" y="57" class="art-label">INVESTIGATE</text></g>}
+		{kind === 'nlp' && <g><path d="M120 198h366M142 201V68" class="art-axis"/><path d="M164 186h38v-40h38v-58h38v25h38v-51h38v71h38v-34h38v46h38v41" class="art-bars"/><path d="M164 110c64 30 93 8 138-1 56-10 73 37 131-2" class="art-dash"/><circle cx="197" cy="91" r="8" class="art-node"/><circle cx="336" cy="62" r="10" class="art-node-alt"/><circle cx="431" cy="108" r="7" class="art-hotspot"/></g>}
+	</svg>
+</div>

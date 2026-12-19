@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title">
+<title id="title">Missed cases among 570 positive ECGs</title>
+<rect width="640" height="360" fill="#17171f"/>
+<g fill="none" stroke="#aa97ff" stroke-width="3">
+<path d="M28 58h62l14-14 14 14h30l12-34 16 72 16-50 12 12h72l14-14 14 14h30l12-34 16 72 16-50 12 12h72l14-14 14 14h30l12-34 16 72 16-50 12 12h46" opacity=".65"/>
+</g>
+<g font-family="system-ui,sans-serif" fill="#f6f5ff" font-size="21">
+<text x="38" y="124" font-size="24" font-weight="700">Missed cases among 570 positive ECGs</text>
+<text x="38" y="172">Logistic regression</text>
+<rect x="38" y="187" width="387.5" height="23" rx="5" fill="#75cebe"/>
+<text x="442" y="207">155</text>
+<text x="38" y="252">XGBoost</text>
+<rect x="38" y="267" width="465" height="23" rx="5" fill="#b19cff"/>
+<text x="520" y="287">186</text>
+</g></svg>

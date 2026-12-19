@@ -1,0 +1,54 @@
+---
+title: 'When higher accuracy misses more cases'
+description: 'XGBoost had higher accuracy but missed 31 more arrhythmia cases than logistic regression. What explains the gap?'
+pubDate: 2026-12-18
+published: true
+category: Research insight
+tags: [Healthcare AI, Model Evaluation, Calibration, Clinical Prediction]
+thumbnail: /visuals/ecg-comparison.svg
+thumbnailAlt: Logistic regression missed 155 positive cases and XGBoost missed 186.
+visualProvenance: ECG test split
+readingTime: 2
+featured: true
+citations:
+  - title: 'Beyond Accuracy: Toward Trustworthy and Interpretable AI for Heart Rhythm Detection from ECG Signals'
+    url: 'https://github.com/nazishatta/Beyond-Accuracy-ECG-Trustworthiness'
+  - title: 'PTB-XL Plus dataset, version 1.0.1'
+    url: 'https://physionet.org/content/ptb-xl-plus/1.0.1/'
+---
+
+The ECG project evaluates logistic regression, random forest, and XGBoost on the PTB-XL Plus test split. Its reported results make a useful point about model evaluation: the model with the highest accuracy did not have the fewest false negatives.
+
+This is a **research insight based on the project's public README and results**, not a peer-reviewed publication or clinical recommendation. The repository marks its manuscript as in preparation.
+
+## Read the metrics together
+
+On the reported test set of 2,180 ECGs, including 570 arrhythmia cases, XGBoost reached 88.62% accuracy and had 186 false negatives. Logistic regression reached 82.06% accuracy and had 155 false negatives. Those counts describe different operating characteristics; neither alone establishes which model is safe for clinical use.
+
+The test set contained 1,610 negative cases. XGBoost correctly classified more of them, enough to outweigh the additional missed positive cases in the overall accuracy calculation.
+
+$$
+\mathrm{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN}.
+$$
+
+Recall for the positive class measures the share of positive cases detected:
+
+$$
+\mathrm{Recall} = \frac{TP}{TP + FN}.
+$$
+
+When false negatives have a distinct cost, reporting accuracy without the confusion counts can hide an important difference. The project README reports 72.81% recall and 155 false negatives for logistic regression, compared with 67.37% recall and 186 false negatives for XGBoost on this split.
+
+## Calibration answers a different question
+
+The same evaluation reports the lowest Brier score for XGBoost (0.0960), while logistic regression has a Brier score of 0.1352. The Brier score is the mean squared error of probabilistic predictions:
+
+$$
+\mathrm{Brier} = \frac{1}{N}\sum_{i=1}^{N}(p_i-y_i)^2,
+$$
+
+where $p_i$ is a predicted probability and $y_i \in \{0,1\}$ is the observed label. It summarizes probability error; it does not replace discrimination, threshold analysis, external validation, or clinical judgment.
+
+## What this does not establish
+
+These are results from one repository's documented test split and analysis. They do not prove general clinical safety, transportability to other populations, or readiness for deployment. The distinction between model metrics and clinical outcomes should remain explicit whenever results are communicated.

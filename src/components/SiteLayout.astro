@@ -1,0 +1,92 @@
+---
+import '../styles/portfolio.css';
+import 'katex/dist/katex.min.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = 'Nazish Atta | Data Scientist & AI/ML Researcher',
+	description = 'Data Scientist and AI/ML Researcher exploring trustworthy AI, healthcare AI, reliable machine learning, and data engineering.',
+} = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://nazishatta.github.io').href;
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={description} />
+		<meta name="theme-color" content="#111114" />
+		<link rel="canonical" href={canonicalUrl} />
+		<link rel="icon" type="image/svg+xml" href="/nazish-mark.svg" />
+		<link rel="alternate" type="application/rss+xml" title="Nazish Atta: Research Insights & Tutorials" href="/rss.xml" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalUrl} />
+		<title>{title}</title>
+	</head>
+	<body>
+		<a class="skip-link" href="#main">Skip to content</a>
+		<header class="site-header">
+			<a class="brand" href="/#top">
+				<img class="brand-mark" src="/nazish-mark.svg" alt="" width="34" height="34" />
+				<span class="brand-name">Nazish Atta</span>
+			</a>
+			<nav class="primary-nav" aria-label="Main navigation">
+				<a href="/#about">About</a>
+				<a href="/#research">Research</a>
+				<a href="/#projects">Projects</a>
+				<a href="/#insights">Insights</a>
+				<a href="/#tutorials">Tutorials</a>
+			</nav>
+			<div class="header-actions">
+				<a class="header-contact" href="/#contact">Contact</a>
+				<button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme">
+					<span aria-hidden="true">◐</span><span class="theme-label">Light</span>
+				</button>
+			</div>
+		</header>
+		<main id="main"><slot /></main>
+		<footer class="site-footer">
+			<a class="footer-brand" href="/#top">Nazish Atta</a>
+			<p>Data Science <span>/</span> AI &amp; ML <span>/</span> Research</p>
+			<a class="footer-rss" href="/rss.xml">RSS feed <span aria-hidden="true">↗</span></a>
+		</footer>
+		<script>
+			const themeToggle = document.querySelector<HTMLButtonElement>('.theme-toggle');
+			const themeLabel = document.querySelector<HTMLElement>('.theme-label');
+			const root = document.documentElement;
+
+			try {
+				const savedTheme = localStorage.getItem('nazish-theme');
+				if (savedTheme === 'light' || savedTheme === 'dark') root.dataset.theme = savedTheme;
+			} catch {
+				root.dataset.theme = 'dark';
+			}
+
+			function updateThemeControl() {
+				const isLight = root.dataset.theme === 'light';
+				themeToggle?.setAttribute('aria-label', `Switch to ${isLight ? 'dark' : 'light'} theme`);
+				if (themeLabel) themeLabel.textContent = isLight ? 'Dark' : 'Light';
+			}
+
+			updateThemeControl();
+			document.querySelectorAll<HTMLElement>('.katex-display, .article-content pre').forEach(block => {
+				if (block.scrollWidth > block.clientWidth) block.tabIndex = 0;
+			});
+			themeToggle?.addEventListener('click', () => {
+				root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+				try {
+					localStorage.setItem('nazish-theme', root.dataset.theme);
+				} catch {}
+				updateThemeControl();
+			});
+		</script>
+	</body>
+</html>

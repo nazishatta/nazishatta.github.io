@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" role="img" aria-labelledby="title desc">
+  <title id="title">Clinical prediction and decision support concept map</title>
+  <desc id="desc">A conceptual sequence from clinical cohort data through a risk model and calibration review to clinical decision support. This is not empirical research data.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#343a33" stroke-width="1"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8b9488"/></marker>
+  </defs>
+  <rect width="720" height="380" fill="#20231f"/><rect width="720" height="380" fill="url(#grid)" opacity=".55"/>
+  <text x="28" y="34" fill="#777f75" font-family="monospace" font-size="10" letter-spacing="1">ILLUSTRATIVE SYSTEM MAP / NO EMPIRICAL RESULTS</text>
+  <path d="M166 174h37m133 0h38m133 0h38" fill="none" stroke="#8b9488" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M273 232v55h177v-54" fill="none" stroke="#6e8171" stroke-width="1.2" stroke-dasharray="5 5" marker-end="url(#arrow)"/>
+  <text x="312" y="307" fill="#879084" font-family="monospace" font-size="9" text-anchor="middle">FEEDBACK / MONITORING</text>
+  <g transform="translate(28 122)"><rect width="138" height="104" rx="4" fill="#292e28" stroke="#596358"/><circle cx="23" cy="25" r="7" fill="none" stroke="#78c8aa" stroke-width="1.5"/><path d="M13 44c2-9 18-9 20 0M47 18h70M47 29h56M47 40h62" fill="none" stroke="#727b70" stroke-width="1.4"/><text x="14" y="71" fill="#f0f0e8" font-family="monospace" font-size="10">COHORT DATA</text><text x="14" y="88" fill="#8f978c" font-family="sans-serif" font-size="9">Population &amp; features</text></g>
+  <g transform="translate(205 122)"><rect width="133" height="104" rx="4" fill="#292e28" stroke="#596358"/><path d="M15 37 31 22l15 19 15-12 15 14 17-22 19 15" fill="none" stroke="#c5e86b" stroke-width="1.7"/><path d="M15 47h104" stroke="#596358" stroke-width="1"/><text x="14" y="71" fill="#f0f0e8" font-family="monospace" font-size="10">RISK MODEL</text><text x="14" y="88" fill="#8f978c" font-family="sans-serif" font-size="9">Estimated probability</text></g>
+  <g transform="translate(376 122)"><rect width="133" height="104" rx="4" fill="#292e28" stroke="#78c8aa"/><path d="M17 48 43 23l24 20 32-28" fill="none" stroke="#78c8aa" stroke-width="1.6"/><path d="M16 48h101M17 48V15" stroke="#596358" stroke-width="1"/><text x="14" y="71" fill="#f0f0e8" font-family="monospace" font-size="10">CALIBRATION</text><text x="14" y="88" fill="#8f978c" font-family="sans-serif" font-size="9">Reliability review</text></g>
+  <g transform="translate(547 122)"><rect width="145" height="104" rx="4" fill="#292e28" stroke="#596358"/><path d="M17 22h28v26H17zM52 22h28v26H52zM87 22h40v26H87z" fill="none" stroke="#727b70" stroke-width="1.2"/><path d="M23 30h16M58 30h16M93 30h27M23 38h11M58 38h17M93 38h21" stroke="#c5e86b" stroke-width="1.3"/><text x="14" y="71" fill="#f0f0e8" font-family="monospace" font-size="10">CLINICAL REVIEW</text><text x="14" y="88" fill="#8f978c" font-family="sans-serif" font-size="9">Decision context</text></g>
+  <text x="96" y="354" fill="#a4a79e" font-family="monospace" font-size="9" text-anchor="middle">DATA</text><text x="271" y="354" fill="#a4a79e" font-family="monospace" font-size="9" text-anchor="middle">PREDICT</text><text x="442" y="354" fill="#a4a79e" font-family="monospace" font-size="9" text-anchor="middle">ASSESS</text><text x="618" y="354" fill="#a4a79e" font-family="monospace" font-size="9" text-anchor="middle">INTERPRET</text>
+</svg>

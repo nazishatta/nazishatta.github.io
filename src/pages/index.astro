@@ -1,0 +1,192 @@
+---
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { getCollection } from 'astro:content';
+import ArticleCard from '../components/ArticleCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+import SiteLayout from '../components/SiteLayout.astro';
+import { education, expertiseGroups, profileFacts, profileLinks, projects, scholarlyWorks } from '../data/portfolio';
+
+const insights = (await getCollection('insights', ({ data }) => data.published))
+	.sort((first, second) => second.data.pubDate.valueOf() - first.data.pubDate.valueOf());
+const tutorials = (await getCollection('tutorials', ({ data }) => data.published))
+	.sort((first, second) => second.data.pubDate.valueOf() - first.data.pubDate.valueOf());
+const hasPortrait = existsSync(resolve(process.cwd(), 'public/images/nazish-atta.jpg'));
+const hasCv = existsSync(resolve(process.cwd(), 'public/documents/nazish-atta-cv.pdf'));
+const hasResume = existsSync(resolve(process.cwd(), 'public/documents/nazish-atta-resume.pdf'));
+---
+
+<SiteLayout>
+	<section class="hero" id="top" aria-labelledby="hero-title">
+		<svg class="signal" viewBox="0 0 900 500" preserveAspectRatio="none" aria-hidden="true">
+			{Array.from({length: 30}, (_, i) => (
+				<path d={`M0 ${335+i*4} C260 ${490-i*6} 260 ${40+i*15} 490 ${180+i*8} S760 ${430-i*14} 900 ${48+i*4}`} />
+			))}
+		</svg>
+		<div class="page-width hero-layout">
+			<div class="hero-copy">
+				<p class="eyebrow">Data Science <span aria-hidden="true">/</span> AI <span aria-hidden="true">/</span> Research</p>
+				<h1 id="hero-title">Nazish Atta</h1>
+				<p class="hero-role">Data Scientist &amp; AI/ML Researcher</p>
+				<p class="hero-description">I study where machine learning models fail, from missed heart rhythm abnormalities to unfamiliar images that fool neural networks.</p>
+				<div class="hero-actions">
+					<a class="button-primary" href="#research">View research <span aria-hidden="true">↗</span></a>
+					<a class="button-secondary" href="#projects">Explore projects</a>
+					{hasCv && <a class="button-secondary" href="/documents/nazish-atta-cv.pdf" download>CV (PDF)</a>}
+					{hasResume && <a class="button-secondary" href="/documents/nazish-atta-resume.pdf" download>Resume (PDF)</a>}
+				</div>
+				<div class="profile-links" aria-label="Professional profiles">
+					{profileLinks.map((profile) => <a href={profile.url} target="_blank" rel="noreferrer">{profile.label}</a>)}
+				</div>
+			</div>
+			<aside class="hero-aside" aria-label="Education">
+				{hasPortrait && <img class="portrait" src="/images/nazish-atta.jpg" alt="Portrait of Nazish Atta" />}
+				<p class="hero-aside-title">Education</p>
+				{education.map((item, index) => (
+					<div class="education-hero-card">
+						<span class="education-mark" aria-hidden="true">{index === 0 ? 'MS' : 'BS'}</span>
+						<p><strong>{item.degree}</strong><span>{item.institution}</span><span>{item.location}</span></p>
+					</div>
+				))}
+			</aside>
+		</div>
+	</section>
+
+	<section class="section" id="about" aria-labelledby="about-title">
+		<div class="page-width">
+			<div class="section-heading">
+				<div><p class="section-kicker">01 / ABOUT</p><h2 id="about-title">When can we <span>trust a model?</span></h2></div>
+			</div>
+			<div class="about-grid">
+				<div class="prose-copy">
+					<p>My background in software engineering shapes how I approach data science. I look for patterns in errors, test how models respond to unfamiliar inputs, and build pipelines that make those tests reproducible.</p>
+					<p>In my graduate research at George Washington University, I use self-organizing maps to investigate errors in convolutional neural networks. In healthcare AI, I study how decision thresholds and probability calibration affect the interpretation of ECG predictions.</p>
+				</div>
+				<aside class="focus-panel" aria-labelledby="focus-title">
+					<h3 id="focus-title">Research interests</h3>
+					<div class="focus-chips">
+						{['Trustworthy AI', 'Explainable AI', 'Healthcare AI', 'Clinical Prediction', 'Model Calibration', 'Neural Network Reliability', 'Novelty Detection', 'Generative AI', 'Applied Statistics', 'Data Engineering', 'MLOps'].map((interest) => <span>{interest}</span>)}
+					</div>
+				</aside>
+			</div>
+		</div>
+	</section>
+
+	<section class="section section-alt" id="research" aria-labelledby="research-title">
+		<div class="page-width">
+			<div class="section-heading">
+				<div><p class="section-kicker">02 / RESEARCH</p><h2 id="research-title">Scholarly work &amp; <span>research releases.</span></h2></div>
+				<p class="section-lead">Explore the capstone paper and archived code, or see how three classifiers performed on ECG recordings.</p>
+			</div>
+			<div class="work-list">
+				{scholarlyWorks.map((work, index) => (
+					<article class="work-card">
+						<div class="work-art">
+							<img src={index === 1 ? '/visuals/ecg-comparison.svg' : '/visuals/novelty-detection.svg'} alt={index === 1 ? 'False negatives on the ECG test split. Logistic regression missed 155 cases and XGBoost missed 186.' : 'Illustration of an unfamiliar observation outside a cluster.'} loading="lazy" />
+						</div>
+						<div>
+							<p class="work-type">{work.type}</p>
+							<h3>{work.title}</h3>
+							<p class="work-subtitle">{work.subtitle}</p>
+							<p class="work-status">{work.status}</p>
+							<p class="work-collaborators"><strong>Contributors:</strong> {work.collaborators}</p>
+							<div class="work-links">{work.links.map((link) => <a href={link.url} target="_blank" rel="noreferrer">{link.label} ↗</a>)}</div>
+						</div>
+					</article>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="section" id="projects" aria-labelledby="projects-title">
+		<div class="page-width">
+			<div class="section-heading">
+				<div><p class="section-kicker">03 / SELECTED PORTFOLIO</p><h2 id="projects-title">Research and technical <span>projects.</span></h2></div>
+				<p class="section-lead">Browse by field or open a repository to explore the code, data sources, and methods.</p>
+			</div>
+			<div class="filter-bar" role="group" aria-label="Filter projects">
+				<button class="filter-button" type="button" data-filter="all" aria-pressed="true">All projects</button>
+				<button class="filter-button" type="button" data-filter="research" aria-pressed="false">Research</button>
+				<button class="filter-button" type="button" data-filter="healthcare" aria-pressed="false">Healthcare AI</button>
+				<button class="filter-button" type="button" data-filter="ai" aria-pressed="false">AI / ML</button>
+				<button class="filter-button" type="button" data-filter="data-engineering" aria-pressed="false">Data engineering &amp; MLOps</button>
+			</div>
+			<p class="sr-only" role="status" id="results"></p>
+			<div class="project-grid">
+				{projects.map((project) => <ProjectCard project={project} />)}
+			</div>
+		</div>
+	</section>
+
+	<section class="section section-alt" id="insights" aria-labelledby="insights-title">
+		<div class="page-width">
+			<div class="section-heading">
+				<div><p class="section-kicker">04 / WRITING</p><h2 id="insights-title">Articles &amp; <span>research insights</span></h2></div>
+			</div>
+			{insights.length > 0 ? <div class="writing-grid">{insights.slice(0, 2).map((entry) => <ArticleCard entry={entry} collection="insights" />)}</div> : <p class="empty-state">No published research insights yet. Draft content remains unpublished until marked ready.</p>}
+			<a class="text-arrow" href="/insights/">Browse research insights <span aria-hidden="true">↗</span></a>
+		</div>
+	</section>
+
+	<section class="section" id="tutorials" aria-labelledby="tutorials-title">
+		<div class="page-width">
+			<div class="section-heading">
+				<div><p class="section-kicker">05 / CODE</p><h2 id="tutorials-title">Technical <span>tutorials</span></h2></div>
+			</div>
+			{tutorials.length > 0 ? <div class="writing-grid">{tutorials.slice(0, 2).map((entry) => <ArticleCard entry={entry} collection="tutorials" />)}</div> : <p class="empty-state">No published tutorials yet. Unfinished drafts are excluded from the site and RSS feed.</p>}
+			<a class="text-arrow" href="/tutorials/">Browse technical tutorials <span aria-hidden="true">↗</span></a>
+		</div>
+	</section>
+
+	<section class="section section-alt" id="skills" aria-labelledby="skills-title">
+		<div class="page-width">
+			<div class="section-heading">
+				<div><p class="section-kicker">06 / SKILLS</p><h2 id="skills-title">Technical <span>expertise</span></h2></div>
+			</div>
+			<div class="expertise-grid">
+				{expertiseGroups.map((group) => <article class="expertise-card"><h3>{group.title}</h3><ul>{group.items.map((item) => <li>{item}</li>)}</ul></article>)}
+			</div>
+		</div>
+	</section>
+
+	<section class="section" id="experience" aria-labelledby="experience-title">
+		<div class="page-width experience-row">
+			<h2 class="section-kicker" id="experience-title">07 / EXPERIENCE</h2>
+			<p>My earlier work in software development and quality assurance informs how I test data pipelines and evaluate machine learning systems.</p>
+		</div>
+	</section>
+
+	<section class="section section-alt" id="contact" aria-labelledby="contact-title">
+		<div class="page-width contact-panel">
+			<div class="contact-copy">
+				<p class="section-kicker">08 / CONTACT</p>
+				<h2 id="contact-title">Get in <span>touch</span></h2>
+				<p>I welcome questions about my projects and opportunities to collaborate on AI and data science research.</p>
+				<a class="contact-email" href={`mailto:${profileFacts.contactEmail}`}>{profileFacts.contactEmail}</a>
+			</div>
+			<div class="contact-links" aria-label="Professional and scholarly profiles">
+				{profileLinks.map((profile) => <a class="contact-link" href={profile.url} target="_blank" rel="noreferrer"><strong>{profile.label}</strong><span>{profile.handle}</span></a>)}
+				{hasCv && <a class="contact-link" href="/documents/nazish-atta-cv.pdf" download><strong>Academic CV</strong><span>PDF download</span></a>}
+				{hasResume && <a class="contact-link" href="/documents/nazish-atta-resume.pdf" download><strong>Resume</strong><span>PDF download</span></a>}
+			</div>
+		</div>
+	</section>
+
+	<script>
+		const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+		const projectCards = document.querySelectorAll<HTMLElement>('.project-card[data-categories]');
+		filterButtons.forEach((button) => {
+			button.addEventListener('click', () => {
+				const selected = button.dataset.filter ?? 'all';
+				filterButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+				projectCards.forEach((card) => {
+					const categories = card.dataset.categories?.split(' ') ?? [];
+					card.hidden = selected !== 'all' && !categories.includes(selected);
+				});
+				const count = Array.from(projectCards).filter(card => !card.hidden).length;
+				document.getElementById('results')!.textContent = `${count} projects shown`;
+			});
+		});
+	</script>
+</SiteLayout>
