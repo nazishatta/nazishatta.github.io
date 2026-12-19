@@ -1,0 +1,13 @@
+---
+import {archive} from './archive';
+const {data} = archive();
+const {id,title,source}=Astro.props;
+---
+<figure id={id} class="plate">
+<small>{source}</small>
+<h3>{title}</h3>
+<div data-chart={id}></div>
+{id==='map' && <><script type="application/json" id="archive" is:inline set:html={JSON.stringify(data)}></script>
+<details><summary>Original research heatmaps (PDF)</summary><a href="/research-media/mnist.pdf">MNIST</a> · <a href="/research-media/fashion_mnist.pdf">Fashion-MNIST</a></details></>}
+<figcaption><slot/></figcaption>
+</figure>

@@ -1,0 +1,30 @@
+---
+import {archive} from './archive';
+const {pixels} = archive();
+// Inline only on the rendered route. Astro otherwise emits unused draft bundles.
+import css from './feature.css?inline';
+import source from './explore.ts?raw';
+import { stripTypeScriptTypes } from 'node:module';
+const {title,description}=Astro.props;
+---
+<style is:inline set:html={css}></style>
+<article class="atlas">
+<header class="spread">
+<div>
+<a href="/insights/">Research insights</a>　 /　 An atlas of errors
+<h1>{title.split(': ')[0]}:<br/><em>{title.split(': ')[1]}</em></h1>
+<p>{description}</p>
+<b>By Nazish Atta</b>　 ·　 14 min read
+<nav><a href="#film">▷　Watch the film · 1 min</a><a href="#map">Explore the atlas ↓</a></nav>
+</div>
+<div class="specimen">
+<small>MNIST　 /　 SAMPLE 28422</small>
+<svg viewBox="-3 -3 34 34" role="img" aria-label="Actual handwritten nine, MNIST sample 28422">
+{pixels.map((v,i)=>v>0 && <rect x={i%28} y={Math.floor(i/28)} width="1.02" height="1.02" opacity={v/255} fill="white"/>)}
+</svg>
+<div>True label <strong>9</strong>Prediction <strong>4</strong> Confidence <strong>99.9%</strong></div>
+</div>
+</header>
+<slot/>
+</article>
+<script type="module" is:inline set:html={stripTypeScriptTypes(source)}></script>

@@ -1,17 +1,20 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { atlasId, visibleInsight } from '../../insights';
 import SiteLayout from '../../components/SiteLayout.astro';
 
 export async function getStaticPaths() {
-	const entries = await getCollection('insights', ({ data }) => data.published);
+	const entries = await getCollection('insights', visibleInsight);
 	return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 
 const { entry } = Astro.props;
+const atlas = entry.id === atlasId;
 const { Content } = await render(entry);
 ---
 
-<SiteLayout title={`${entry.data.title} | Nazish Atta`} description={entry.data.description}>
+<SiteLayout title={`${entry.data.title} | Nazish Atta`} description={entry.data.description} atlas={atlas} publishedAt={entry.data.pubDate.toISOString()}>
+ {atlas ? <Content /> : (
 	<article>
 		<header class="article-top">
 			<div class="page-width">
@@ -26,5 +29,5 @@ const { Content } = await render(entry);
 			<div class="article-content"><Content /></div>
 			{entry.data.citations.length > 0 && <aside class="article-references"><h2>Sources &amp; references</h2><ul>{entry.data.citations.map((citation) => <li><a href={citation.url} target="_blank" rel="noreferrer">{citation.title}</a></li>)}</ul></aside>}
 		</div>
-	</article>
+	</article>)}
 </SiteLayout>

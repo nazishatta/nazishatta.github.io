@@ -8,8 +8,7 @@ import ProjectCard from '../components/ProjectCard.astro';
 import SiteLayout from '../components/SiteLayout.astro';
 import { education, expertiseGroups, profileFacts, profileLinks, projects, scholarlyWorks } from '../data/portfolio';
 
-const insights = (await getCollection('insights', ({ data }) => data.published))
-	.sort((first, second) => second.data.pubDate.valueOf() - first.data.pubDate.valueOf());
+import InsightGrid from '../components/InsightGrid.astro';
 const tutorials = (await getCollection('tutorials', ({ data }) => data.published))
 	.sort((first, second) => second.data.pubDate.valueOf() - first.data.pubDate.valueOf());
 const hasPortrait = existsSync(resolve(process.cwd(), 'public/images/nazish-atta.jpg'));
@@ -124,7 +123,7 @@ const hasResume = existsSync(resolve(process.cwd(), 'public/documents/nazish-att
 			<div class="section-heading">
 				<div><p class="section-kicker">04 / WRITING</p><h2 id="insights-title">Articles &amp; <span>research insights</span></h2></div>
 			</div>
-			{insights.length > 0 ? <div class="writing-grid">{insights.slice(0, 2).map((entry) => <ArticleCard entry={entry} collection="insights" />)}</div> : <p class="empty-state">No published research insights yet. Draft content remains unpublished until marked ready.</p>}
+			<InsightGrid />
 			<a class="text-arrow" href="/insights/">Browse research insights <span aria-hidden="true">↗</span></a>
 		</div>
 	</section>

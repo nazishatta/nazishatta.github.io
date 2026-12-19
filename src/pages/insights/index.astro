@@ -1,10 +1,7 @@
 ---
-import { getCollection } from 'astro:content';
-import ArticleCard from '../../components/ArticleCard.astro';
 import SiteLayout from '../../components/SiteLayout.astro';
 
-const entries = (await getCollection('insights', ({ data }) => data.published))
-	.sort((first, second) => second.data.pubDate.valueOf() - first.data.pubDate.valueOf());
+import InsightGrid from '../../components/InsightGrid.astro';
 ---
 
 <SiteLayout title="Research Insights | Nazish Atta" description="Evidence-led articles and research insights from Nazish Atta.">
@@ -18,7 +15,7 @@ const entries = (await getCollection('insights', ({ data }) => data.published))
 	</section>
 	<section class="section">
 		<div class="page-width">
-			{entries.length > 0 ? <div class="writing-grid">{entries.map((entry) => <ArticleCard entry={entry} collection="insights" />)}</div> : <p class="empty-state">No published insights yet. Draft entries remain unpublished until their frontmatter sets published to true.</p>}
+			<InsightGrid />
 		</div>
 	</section>
 </SiteLayout>
