@@ -20,7 +20,6 @@ export const profileLinks = [
 	{ label: 'ORCID', url: 'https://orcid.org/0009-0001-7042-4728', handle: '0009-0001-7042-4728' },
 	{ label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=0A291J0AAAAJ', handle: 'Scholar profile' },
 	{ label: 'LinkedIn', url: 'https://www.linkedin.com/in/nazishatta/', handle: 'linkedin.com/in/nazishatta' },
-	{ label: 'Zenodo', url: 'https://doi.org/10.5281/zenodo.24875728', handle: 'Research software archive' },
 ];
 
 export const education = [
@@ -40,19 +39,6 @@ export const education = [
 
 export const scholarlyWorks = [
 	{
-		type: 'Research project and software release',
-		title: 'Where Do Accurate CNNs Fail?',
-		subtitle: 'Post-Training Analysis and Novelty Detection Using Neural Network Self-Organizing Maps',
-		status: 'Group capstone at George Washington University. Zenodo archives the code and results for version 1.0.0.',
-		collaborators: 'Fyrooz Anika Khan; Nazish Atta; Amir Hossein Jafari',
-		links: [
-			{ label: 'Paper manuscript', url: 'https://github.com/nazishatta/fall-2026-group5/blob/main/research_paper/Latex/neurocomputing_paper.pdf' },
-			{ label: 'Final poster', url: 'https://github.com/nazishatta/fall-2026-group5/blob/main/presentation/poster/Capstone_Group5_Final_Poster_48x36.pdf' },
-			{ label: 'Software v1.0.0', url: 'https://doi.org/10.5281/zenodo.24875729' },
-			{ label: 'All software versions', url: 'https://doi.org/10.5281/zenodo.24875728' },
-		],
-	},
-	{
 		type: 'Research presentation',
 		title: 'Beyond Accuracy: Toward Trustworthy and Interpretable AI for Heart Rhythm Detection from ECG Signals',
 		subtitle: 'Model sensitivity, false-negative analysis, calibration, and SHAP interpretability on PTB-XL Plus',
@@ -66,19 +52,6 @@ export const scholarlyWorks = [
 ];
 
 export const projects: PortfolioProject[] = [
-	{
-		title: 'Where Do Accurate CNNs Fail?',
-		description: 'Group capstone studying CNN error regions, novelty detection, and guided retraining with self-organizing maps on MNIST and Fashion-MNIST.',
-		category: 'Research software release',
-		groups: ['research', 'ai', 'data-science'],
-		thumbnail: 'som',
-		technologies: ['PyTorch', 'CNNs', 'SOMs', 'Novelty detection'],
-		links: [
-			{ label: 'Repository', url: 'https://github.com/nazishatta/fall-2026-group5' },
-			{ label: 'Zenodo v1.0.0', url: 'https://doi.org/10.5281/zenodo.24875729' },
-			{ label: 'Paper', url: 'https://github.com/nazishatta/fall-2026-group5/blob/main/research_paper/Latex/neurocomputing_paper.pdf' },
-		],
-	},
 	{
 		title: 'Beyond Accuracy: ECG Trustworthiness',
 		description: 'An ECG arrhythmia evaluation comparing discrimination, missed cases, probability calibration, and SHAP explanations.',

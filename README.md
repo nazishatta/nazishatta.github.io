@@ -28,23 +28,21 @@ The workflow in `.github/workflows/deploy.yml` builds on pushes to `main` and ma
 
 ## Verified Work
 
-- **Where Do Accurate CNNs Fail?** is a group capstone about CNN error patterns, novelty detection, and guided retraining with self-organizing maps on MNIST and Fashion-MNIST. The final paper and poster are available in [fall-2026-group5](https://github.com/nazishatta/fall-2026-group5); software v1.0.0 is archived on [Zenodo](https://doi.org/10.5281/zenodo.24875729), with the all-versions DOI at [10.5281/zenodo.24875728](https://doi.org/10.5281/zenodo.24875728). The archive identifies this as computer software, not a peer-reviewed article.
 - **Beyond Accuracy: Toward Trustworthy and Interpretable AI for Heart Rhythm Detection from ECG Signals** is a research project whose repository reports a poster presentation at the 2026 CCAS Research Showcase at GWU and a manuscript in preparation. The website does not present it as a published paper.
 - [Google Scholar](https://scholar.google.com/citations?user=0A291J0AAAAJ) lists the ECG showcase presentation.
 - ORCID provides the supplied biography, education, and student affiliation. ORCID labels these entries self-asserted; dates are not reproduced here.
 
-The portfolio features these ten public technical projects:
+The portfolio features these nine public technical projects:
 
-1. [Where Do Accurate CNNs Fail?](https://github.com/nazishatta/fall-2026-group5)
-2. [Beyond Accuracy: ECG Trustworthiness](https://github.com/nazishatta/Beyond-Accuracy-ECG-Trustworthiness)
-3. [Clinical AI Research Atlas](https://github.com/nazishatta/clinical-ai-research-atlas)
-4. [HazardScope USA](https://github.com/nazishatta/hazardscope-usa)
-5. [U.S. Accident Severity MLOps](https://github.com/nazishatta/Accident-Severity-MLOps)
-6. [PolicyMind AI](https://github.com/nazishatta/PolicyMind-AI-RAG-Powered-Document-Intelligence-Platform)
-7. [Airbnb Analytics Pipeline](https://github.com/nazishatta/AIRBNB-DBT-SNOWFLAKE-AWS)
-8. [Azure Real-Time Ride Streaming](https://github.com/nazishatta/Azure-Real-Time-Ride-Streaming-Platform)
-9. [Explainable Credit Card Fraud Detection](https://github.com/nazishatta/Explainable-Credit-Card-Fraud-Detection-with-Machine-Learning-and-SHAP)
-10. [Reddit AI Job Anxiety ML Pipeline](https://github.com/nazishatta/Reddit-AI-Job-Anxiety-ML)
+1. [Beyond Accuracy: ECG Trustworthiness](https://github.com/nazishatta/Beyond-Accuracy-ECG-Trustworthiness)
+2. [Clinical AI Research Atlas](https://github.com/nazishatta/clinical-ai-research-atlas)
+3. [HazardScope USA](https://github.com/nazishatta/hazardscope-usa)
+4. [U.S. Accident Severity MLOps](https://github.com/nazishatta/Accident-Severity-MLOps)
+5. [PolicyMind AI](https://github.com/nazishatta/PolicyMind-AI-RAG-Powered-Document-Intelligence-Platform)
+6. [Airbnb Analytics Pipeline](https://github.com/nazishatta/AIRBNB-DBT-SNOWFLAKE-AWS)
+7. [Azure Real-Time Ride Streaming](https://github.com/nazishatta/Azure-Real-Time-Ride-Streaming-Platform)
+8. [Explainable Credit Card Fraud Detection](https://github.com/nazishatta/Explainable-Credit-Card-Fraud-Detection-with-Machine-Learning-and-SHAP)
+9. [Reddit AI Job Anxiety ML Pipeline](https://github.com/nazishatta/Reddit-AI-Job-Anxiety-ML)
 
 ## Articles and Tutorials
 

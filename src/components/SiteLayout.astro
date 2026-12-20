@@ -8,14 +8,13 @@ import 'katex/dist/katex.min.css';
 interface Props {
  social?: { image: string; alt: string };
  video?: Record<string, unknown>;
- atlas?: boolean;
  publishedAt?: string;
 	title?: string;
 	description?: string;
 }
 
 const {
-	atlas = false, publishedAt, social, video,
+	publishedAt, social, video,
  title = 'Nazish Atta | Data Scientist & AI/ML Researcher',
 	description = 'Data Scientist and AI/ML Researcher exploring trustworthy AI, healthcare AI, reliable machine learning, and data engineering.',
 } = Astro.props;
@@ -23,14 +22,14 @@ if (!Astro.site) throw new Error('Set site in astro.config.mjs to generate produ
 const home = Astro.site.href;
 const canonicalUrl = new URL(Astro.url.pathname, home).href;
 const isArticle = Astro.url.pathname.split('/').filter(Boolean).length === 2;
-const preview = new URL(social?.image ?? (atlas ? '/research-media/social.png' : '/social-preview.png'), home).href;
-const previewAlt = social?.alt ?? (atlas ? 'Beyond Accuracy — a handwritten nine classified as four' : 'Nazish Atta, Data Scientist and AI/ML Researcher');
+const preview = new URL(social?.image ?? '/social-preview.png', home).href;
+const previewAlt = social?.alt ?? 'Nazish Atta, Data Scientist and AI/ML Researcher';
 const person = {
 	'@type': 'Person',
 	'@id': home + '#person',
 	name: 'Nazish Atta',
 	url: home,
-	sameAs: profileLinks.filter(link => link.label !== 'Zenodo').map(link => link.url),
+	sameAs: profileLinks.map(link => link.url),
 };
 const website = {
 	'@type': 'WebSite',
@@ -43,10 +42,6 @@ const page = {
 	'@type': video ? 'WebPage' : isArticle ? 'Article' : canonicalUrl === home ? 'ProfilePage' : 'CollectionPage',
 	url: canonicalUrl,
  ...(video && { mainEntity: video }),
- ...(atlas && { datePublished: publishedAt, video: { '@type': 'VideoObject', name: 'Where Do Accurate CNNs Fail?', duration: 'PT60S', uploadDate: publishedAt, description,
-    thumbnailUrl: new URL('/research-media/poster.png', home).href,
-    contentUrl: new URL('/research-media/film.mp4', home).href },
-    citation: 'Post-Training Analysis and Novelty Detection Using Neural Network Self-Organizing Maps' }),
 	name: title,
 	description,
 	image: preview,
@@ -62,7 +57,7 @@ const schema = { '@context': 'https://schema.org', '@graph': [person, website, p
 <html lang="en" data-theme="dark">
 	<head>
         {isLab && !labPublished && <meta name="robots" content="noindex,nofollow" />}
-  {atlas && <meta property="article:published_time" content={publishedAt} />}
+  {publishedAt && <meta property="article:published_time" content={publishedAt} />}
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />

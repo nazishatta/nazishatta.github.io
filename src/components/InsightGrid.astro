@@ -1,65 +1,12 @@
 ---
 import { getCollection } from 'astro:content';
 import ArticleCard from './ArticleCard.astro';
-import { atlasId, visibleInsight } from '../insights';
+import { visibleInsight } from '../insights';
 
 const home = Astro.url.pathname === '/';
 const entries = (await getCollection('insights', visibleInsight))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-const feature = entries.find(entry => entry.id === atlasId && entry.data.featured);
-const others = entries.filter(entry => entry !== feature);
-const Heading = home ? 'h3' : 'h2';
-const href = `/insights/${atlasId}/`;
 ---
 
-{feature && (
-  <div class="writing-grid featured-insight">
-    <article class="writing-card">
-      <div class="writing-art-link">
-        <video controls playsinline preload="none" poster="/research-media/poster.png"
-          src="/research-media/film.mp4" aria-label="Where Do Accurate CNNs Fail? Research film">
-          <track kind="captions" src="/research-media/captions.vtt" srclang="en" label="English · additional captions" />
-        </video>
-      </div>
-      <div class="writing-card-body">
-        <div class="card-overline"><span>Featured research</span><span>{feature.data.readingTime} min read</span></div>
-        <Heading><a href={href}>{feature.data.title}</a></Heading>
-        <p>{feature.data.description}</p>
-        <div class="tag-list">{feature.data.tags.map(tag => <span>{tag}</span>)}</div>
-        <div class="actions">
-          <a class="card-link" href={href}>Read Interactive Article <span aria-hidden="true">↗</span></a>
-          <a class="card-link" href={href + '#film'} data-play><span aria-hidden="true">▶</span> Watch Research Film</a>
-        </div>
-      </div>
-    </article>
-    <script is:inline>
-      document.currentScript.parentElement.querySelector('[data-play]').addEventListener('click', function(event) {
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        const player = this.closest('article').querySelector('video');
-        player.focus({ preventScroll: true });
-        player.scrollIntoView({ block: 'center' });
-        player.play().catch(() => player.focus());
-      });
-    </script>
-  </div>
-)}
-{others.length > 0 && <div class="writing-grid">{others.slice(0, home ? 2 : undefined).map(entry => <ArticleCard entry={entry} collection="insights" />)}</div>}
+{entries.length > 0 && <div class="writing-grid">{entries.slice(0, home ? 2 : undefined).map(entry => <ArticleCard entry={entry} collection="insights" />)}</div>}
 {!entries.length && <p class="empty-state">No published research insights yet.</p>}
-
-<style>
-  .featured-insight { margin-bottom: 16px; }
-  .featured-insight .writing-card { grid-column: 1/-1; }
-  .featured-insight .writing-art-link { padding: 0; }
-  video { display: block; width: 100%; aspect-ratio: 16/9; background: black; }
-  .featured-insight .writing-card :is(h2,h3) a::after { content: none; }
-  .actions, .card-overline { display: flex; flex-wrap: wrap; gap: 0 22px; }
-  .actions { margin-top: 12px; }
-  .actions a { margin-top: 0; min-height: 44px; }
-  @media (min-width: 801px) {
-    .featured-insight .writing-card { grid-template-columns: 42% minmax(0,1fr); }
-  }
-  @media (max-width: 800px) {
-    .featured-insight .writing-card { grid-template-columns: minmax(0,1fr); }
-  }
-</style>

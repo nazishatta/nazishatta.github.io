@@ -65,7 +65,7 @@ const hasResume = existsSync(resolve(process.cwd(), 'public/documents/nazish-att
 			<div class="about-grid">
 				<div class="prose-copy">
 					<p>My background in software engineering shapes how I approach data science. I look for patterns in errors, test how models respond to unfamiliar inputs, and build pipelines that make those tests reproducible.</p>
-					<p>In my graduate research at George Washington University, I use self-organizing maps to investigate errors in convolutional neural networks. In healthcare AI, I study how decision thresholds and probability calibration affect the interpretation of ECG predictions.</p>
+					<p>In healthcare AI, I study how decision thresholds and probability calibration affect the interpretation of ECG predictions.</p>
 				</div>
 				<aside class="focus-panel" aria-labelledby="focus-title">
 					<h3 id="focus-title">Research interests</h3>
@@ -81,13 +81,13 @@ const hasResume = existsSync(resolve(process.cwd(), 'public/documents/nazish-att
 		<div class="page-width">
 			<div class="section-heading">
 				<div><p class="section-kicker">02 / RESEARCH</p><h2 id="research-title">Scholarly work &amp; <span>research releases.</span></h2></div>
-				<p class="section-lead">Explore the capstone paper and archived code, or see how three classifiers performed on ECG recordings.</p>
+				<p class="section-lead">See how three classifiers performed on ECG recordings.</p>
 			</div>
 			<div class="work-list">
-				{scholarlyWorks.map((work, index) => (
+				{scholarlyWorks.map(work => (
 					<article class="work-card">
 						<div class="work-art">
-							<img src={index === 1 ? '/visuals/ecg-comparison.svg' : '/visuals/novelty-detection.svg'} alt={index === 1 ? 'False negatives on the ECG test split. Logistic regression missed 155 cases and XGBoost missed 186.' : 'Illustration of an unfamiliar observation outside a cluster.'} loading="lazy" />
+							<img src="/visuals/ecg-comparison.svg" alt="False negatives on the ECG test split. Logistic regression missed 155 cases and XGBoost missed 186." loading="lazy" />
 						</div>
 						<div>
 							<p class="work-type">{work.type}</p>

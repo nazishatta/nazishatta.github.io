@@ -21,7 +21,6 @@ const className = `project-art project-art--${kind}`;
 		</defs>
 		<rect width="600" height="280" fill={`url(#artWash-${id})`} />
 		<rect width="600" height="280" fill={`url(#artDots-${id})`} />
-		{kind === 'som' && <g>{Array.from({ length: 49 }, (_, index) => <rect x={206 + (index % 7) * 28} y={45 + Math.floor(index / 7) * 28} width="19" height="19" rx="3" class={`map-cell map-cell-${index % 5}`} />)}<path d="M194 244h211M194 244V35" class="art-axis" /></g>}
 		{kind === 'ecg' && <g><path d="M75 143h72l18-1 16-57 26 113 24-76 18 21h49l15-1 18-51 26 102 23-68 19 18h56" class="art-line" /><path d="M76 196h448M76 76v120" class="art-axis" /><path d="M105 78h8M105 110h8M105 142h8M105 174h8" class="art-tick" /></g>}
 		{kind === 'atlas' && <g><path d="M153 168 232 103l84 62 77-83 65 88M153 168l99 49 64-52 90 68 52-63" class="art-network" /><g class="art-nodes"><circle cx="153" cy="168" r="10"/><circle cx="232" cy="103" r="8"/><circle cx="316" cy="165" r="12"/><circle cx="393" cy="82" r="9"/><circle cx="458" cy="170" r="11"/><circle cx="252" cy="217" r="7"/><circle cx="406" cy="227" r="8"/><circle cx="510" cy="170" r="6"/></g></g>}
 		{kind === 'hazard' && <g><path d="M251 40c15 22 17 42 39 53 24 11 13 29 30 42 18 14 43 2 43 27 1 24 27 29 20 52-8 22-29 31-31 50M327 135l-38 12-29 31-35 5-23 27-27 4M365 95l36-16 37 9 23 25 36 8" class="art-map" /><circle cx="286" cy="163" r="8" class="art-hotspot"/><circle cx="371" cy="215" r="11" class="art-hotspot"/><circle cx="438" cy="113" r="6" class="art-hotspot"/><path d="M138 222h53M164 196v52" class="art-axis" /></g>}

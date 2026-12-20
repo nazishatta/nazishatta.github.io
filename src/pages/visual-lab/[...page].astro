@@ -35,6 +35,7 @@ const related = item?.related.map(slug=>publications.find(p=>p.slug===slug)).fil
     </svg>
     <p class="intro">{description}</p>
   </header>
+  {publications.length === 0 && <p class="intro">New visual explanations will appear here.</p>}
   <div class="filters" data-pending>
     <div role="group" aria-label="Filter publications">
       {['All',...active].map((c,i)=><button aria-pressed={i===0?'true':'false'} data-filter={c}>{c}</button>)}
